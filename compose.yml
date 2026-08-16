@@ -3,6 +3,8 @@ services:
     image: dockurr/windows
     container_name: windows
     environment:
+      SIZE_DISK1: "64G"
+      SIZE_DISK2: "64G"
       VERSION: "11"
     devices:
       - /dev/kvm
@@ -14,6 +16,7 @@ services:
       - 3389:3389/tcp
       - 3389:3389/udp
     volumes:
-      - ./windows:/storage
+      - ./windows1:/storage1
+      - ./windows2:/storage2
     restart: always
     stop_grace_period: 2m
